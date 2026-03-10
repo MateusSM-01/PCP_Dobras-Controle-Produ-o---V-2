@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITA AÇOS - Central de Inteligência</title>
+    <style>
+        :root {
+            --ds-azul: #0c1a7a;
+            --ds-laranja: #f37021;
+            --ds-fundo: #f0f2f5;
+            --ds-card-bg: rgba(255, 255, 255, 0.98);
+        }
+
+        /* Estilos isolados para a Home */
+        body.ds-home-body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--ds-fundo);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Logo Centralizado */
+        .ds-central-logo {
+            margin-top: 60px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .ds-central-logo img {
+            width: 300px;
+            background: white;
+            padding: 20px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-bottom: 6px solid var(--ds-laranja);
+        }
+
+        .ds-header-text {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .ds-header-text h1 {
+            color: var(--ds-azul);
+            font-size: 2.2rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Grid de Navegação */
+        .ds-nav-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            width: 90%;
+            max-width: 950px;
+            margin-bottom: 60px;
+        }
+
+        /* Cards de Acesso */
+        .ds-access-card {
+            background: var(--ds-card-bg);
+            border-radius: 25px;
+            padding: 45px 30px;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.4s ease;
+            border: 1px solid #e0e0e0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .ds-access-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(12, 26, 122, 0.15);
+            border-color: var(--ds-azul);
+        }
+
+        .ds-access-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: var(--ds-azul);
+            transition: 0.3s;
+            opacity: 0.05;
+        }
+
+        .ds-access-card:hover::after {
+            height: 100%;
+        }
+
+        .ds-card-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+            background: #f8f9fa;
+            width: 90px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .ds-access-card:hover .ds-card-icon {
+            background: var(--ds-laranja);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .ds-access-card h2 {
+            color: var(--ds-azul);
+            margin: 15px 0;
+            font-size: 1.7rem;
+        }
+
+        .ds-access-card p {
+            color: #666;
+            text-align: center;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        /* Rodapé Mateus Souza */
+        .ds-main-footer {
+            margin-top: auto;
+            width: 100%;
+            background: var(--ds-azul);
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            border-top: 6px solid var(--ds-laranja);
+            font-size: 1rem;
+        }
+
+        .ds-main-footer b {
+            color: var(--ds-laranja);
+        }
+    </style>
+</head>
+<body class="ds-home-body">
+
+    <div class="ds-central-logo">
+        <img src="logo.png" alt="Ita Aços">
+    </div>
+
+    <div class="ds-header-text">
+        <h1>Gestão Industrial</h1>
+        <p>Olá, Mateus. Escolha o módulo para iniciar o trabalho.</p>
+    </div>
+
+    <nav class="ds-nav-container">
+        <a href="testepcp-1.html" class="ds-access-card">
+            <div class="ds-card-icon">📐</div>
+            <h2>PCP DOBRA</h2>
+            <p>Engenharia de corte, cálculos de chapas e organização de itens DB1-DB12.</p>
+        </a>
+
+        <a href="Pre venda-1.html" class="ds-access-card">
+            <div class="ds-card-icon">📋</div>
+            <h2>CONTROLE OP</h2>
+            <p>Gestão de ordens de produção e acompanhamento de pesos e sobras.</p>
+        </a>
+    </nav>
+
+    <footer class="ds-main-footer">
+        ©2026 desenvolvido por <b>Mateus Souza</b>
+    </footer>
+
+</body>
+</html>

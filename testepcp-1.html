@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>PCP ITA AÇOS | Mateus Souza 2026</title>
+    <style>
+        :root { --azul: #0c1a7a; --laranja: #f37021; }
+        body { font-family: 'Arial Black', sans-serif; background: #e9ecef; margin: 0; }
+        
+        .top-nav { 
+            background: linear-gradient(135deg, #0c1a7a 0%, #050d4d 100%); padding: 15px 30px; border-bottom: 6px solid var(--laranja);
+            color: white; display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .main-container { max-width: 1100px; margin: 20px auto; padding: 20px; background: rgba(255,255,255,0.95); border-radius: 15px; }
+        .chapa-box { display: flex; gap: 20px; justify-content: center; margin-bottom: 25px; padding: 15px; background: #f0f0f0; border-radius: 10px; align-items: center; }
+        .chapa-box input { font-size: 20px; width: 140px; text-align: center; border: 3px solid var(--azul); font-weight: bold; }
+        
+        .grid-inputs { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+        .card-db { background: white; border: 2px solid #ccc; padding: 12px; border-radius: 10px; border-left: 8px solid var(--azul); }
+        .card-db input { font-size: 18px; width: 70px; text-align: center; font-weight: bold; }
+        
+        .btn-area { display: flex; gap: 10px; margin: 20px 0; }
+        .btn { flex: 1; padding: 18px; border: none; border-radius: 10px; font-weight: 900; cursor: pointer; text-transform: uppercase; font-size: 1.1rem; }
+        .btn-calc { background: var(--azul); color: white; }
+        .btn-save { background: #28a745; color: white; }
+        
+        .btn-print-multi { 
+            background: var(--azul); color: white; width: 100%; margin-top: 15px; border: 4px solid var(--laranja); transition: 0.2s;
+            display: flex; align-items: center; justify-content: center; padding: 12px; font-size: 1.2rem; gap: 20px; cursor: pointer;
+        }
+        .btn-print-multi:hover { background: #050d4d; }
+        .logo-btn-single { height: 40px; border: none; background: transparent; display: block; }
+
+        .btn-mini { padding: 8px 12px; font-size: 12px; border-radius: 5px; border: none; cursor: pointer; font-weight: bold; margin-left: 5px; }
+        .btn-del { background: #dc3545; color: white; }
+        .btn-edit-hist { background: #ffc107; color: #000; }
+        
+        #banco-producao { margin-top: 30px; border: 2px solid var(--azul); border-radius: 10px; padding: 15px; background: #fff; }
+        .item-banco { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-bottom: 1px solid #ddd; }
+        .nome-clicavel { cursor: pointer; flex-grow: 1; padding: 8px; font-size: 16px; color: var(--azul); text-decoration: underline; font-weight: bold; }
+
+        #area-banner { display: none; text-align: center; margin: 20px 0; background: #fff; padding: 15px; border-radius: 10px; border: 2px solid #ddd; }
+        #area-banner img { max-width: 300px; border: 3px solid var(--laranja); border-radius: 5px; }
+
+        #resultado-imagem { padding: 15px; background: white; margin-top: 20px; border: 1px solid #ddd; }
+        canvas { border: 3px solid #000; display: block; margin: 10px auto; background: #fff; max-width: 95%; height: auto; }
+        .sobra-tag { background: #000; color: #fff; padding: 8px; font-size: 14px; font-weight: bold; margin-top: 5px; text-align: center; }
+        .footer-creditos { text-align: center; margin-top: 20px; padding: 10px; border-top: 2px solid #000; font-size: 12px; font-weight: bold; }
+
+        /* Estilo do Botão Voltar */
+        .btn-voltar {
+            display: block;
+            width: fit-content;
+            margin: 20px auto;
+            padding: 12px 30px;
+            background: #6c757d;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            border: 2px solid #5a6268;
+            transition: 0.3s;
+        }
+        .btn-voltar:hover { background: #5a6268; }
+
+        @media print { 
+            .no-print { display: none !important; }
+            .chapa-break { page-break-after: always; display: block; width: 100%; }
+            body { background: white; }
+            .main-container { margin: 0; padding: 0; width: 100%; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-nav no-print">
+    <img src="C:/Users/msm51/Downloads/PCP_Dobra/logo.png" style="height: 45px;" onerror="this.style.display='none'">
+    <div style="text-align: right;">
+        <h2 style="margin:0">ITA AÇOS - PCP DOBRA</h2>
+        <span>Mateus Souza © 2026</span>
+    </div>
+</div>
+
+<div class="main-container">
+    <div class="chapa-box no-print">
+        <div>CLIENTE:<br><input type="text" id="cliente" style="width: 250px;" placeholder="NOME DO CLIENTE"></div>
+        <div>LARGURA:<br><input type="number" id="cw" value="1200"></div>
+        <div>COMPRIMENTO:<br><input type="number" id="ch" value="3000"></div>
+    </div>
+
+    <div id="area-banner" class="no-print"></div>
+
+    <div class="grid-inputs no-print" id="grid-db"></div>
+
+    <div class="btn-area no-print">
+        <button class="btn btn-calc" onclick="gerarMapa()">1. CALCULAR</button>
+        <button class="btn btn-save" onclick="salvarNoBanco()">2. SALVAR/ATUALIZAR NO BANCO</button>
+    </div>
+
+    <div id="banco-producao" class="no-print">
+        <h3 style="margin-top:0; color:var(--azul); padding:10px;">HISTÓRICO (CLIQUE NO NOME PARA ABRIR/FECHAR)</h3>
+        <div id="lista-banco"></div>
+        
+        <button class="btn btn-print-multi" onclick="imprimirSelecionados()">
+            GERAR PDF DOS SELECIONADOS
+            <img src="C:/Users/msm51/Downloads/PCP_Dobra/logo.png" class="logo-btn-single" onerror="this.style.display='none'">
+        </button>
+    </div>
+
+    <a href="Home-1.html" class="btn-voltar no-print">← VOLTAR PARA HOME</a>
+
+    <div id="resultado-imagem"></div>
+</div>
+
+<script>
+    let bancoDados = JSON.parse(localStorage.getItem('pcp_banco')) || [];
+    let editandoIndex = -1;
+    let indexImagemAberta = -1;
+
+    const grid = document.getElementById('grid-db');
+    for(let i=1; i<=12; i++) {
+        grid.innerHTML += `<div class="card-db"><label>ITEM DB${i}</label><br><input type="number" id="pw${i}" placeholder="L"> <input type="number" id="ph${i}" placeholder="C"> <input type="number" id="q${i}" style="width:50px; border-color:var(--laranja)" placeholder="QTD"></div>`;
+    }
+
+    function atualizarBancoUI() {
+        const lista = document.getElementById('lista-banco');
+        lista.innerHTML = '';
+        bancoDados.forEach((item, index) => {
+            lista.innerHTML += `
+                <div class="item-banco">
+                    <input type="checkbox" class="print-sel" data-index="${index}" style="transform: scale(1.5); margin-right:15px;">
+                    <div class="nome-clicavel" onclick="toggleImagem(${index})">
+                        ${item.cliente.toUpperCase()}
+                    </div>
+                    <div>
+                        <button class="btn-mini btn-edit-hist" onclick="carregarParaEditar(${index})">EDITAR</button>
+                        <button class="btn-mini btn-del" onclick="excluirItem(${index})">EXCLUIR</button>
+                    </div>
+                </div>`;
+        });
+    }
+
+    function toggleImagem(index) {
+        const banner = document.getElementById('area-banner');
+        if (indexImagemAberta === index) {
+            banner.style.display = 'none';
+            indexImagemAberta = -1;
+        } else {
+            const item = bancoDados[index];
+            banner.style.display = 'block';
+            banner.innerHTML = `<img src="C:/Users/msm51/Downloads/PCP_Dobra/banners/${item.cliente.toLowerCase()}.png" onerror="this.parentElement.style.display='none';">`;
+            indexImagemAberta = index;
+        }
+    }
+
+    function salvarNoBanco() {
+        const nome = document.getElementById('cliente').value.trim();
+        const w1 = document.getElementById('pw1').value;
+        const h1 = document.getElementById('ph1').value;
+        const q1 = document.getElementById('q1').value;
+
+        if (!nome) { alert("ERRO: Digite o nome do cliente!"); return; }
+        if (!w1 || !h1 || !q1) { alert("ERRO: Preencha pelo menos o Item DB1 (L, C e QTD)!"); return; }
+
+        const registro = {
+            cliente: nome, data: new Date().toLocaleDateString(),
+            cw: document.getElementById('cw').value, ch: document.getElementById('ch').value,
+            itens: []
+        };
+        for(let i=1; i<=12; i++) {
+            registro.itens.push({ w: document.getElementById('pw'+i).value, h: document.getElementById('ph'+i).value, q: document.getElementById('q'+i).value });
+        }
+        if(editandoIndex > -1) { bancoDados[editandoIndex] = registro; editandoIndex = -1; } 
+        else { bancoDados.push(registro); }
+        localStorage.setItem('pcp_banco', JSON.stringify(bancoDados));
+        document.getElementById('area-banner').style.display = 'none';
+        indexImagemAberta = -1;
+        atualizarBancoUI();
+        limparCampos();
+        alert("Salvo com sucesso!");
+    }
+
+    function extrairItensForm() {
+        let itens = [];
+        for(let i=1; i<=12; i++) {
+            let w = parseFloat(document.getElementById('pw'+i).value), h = parseFloat(document.getElementById('ph'+i).value), q = parseInt(document.getElementById('q'+i).value);
+            if(w > 0 && h > 0 && q > 0) for(let n=0; n<q; n++) itens.push({id: i, w, h});
+        }
+        return itens;
+    }
+
+    function gerarMapa() {
+        const area = document.getElementById('resultado-imagem');
+        area.innerHTML = '';
+        renderizarCalculo(area, document.getElementById('cliente').value, document.getElementById('cw').value, document.getElementById('ch').value, extrairItensForm());
+    }
+
+    function renderizarCalculo(container, cliente, cw, ch, fila) {
+        const sessao = document.createElement('div');
+        sessao.className = 'chapa-break';
+        sessao.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid #000; padding-bottom:10px; margin-bottom:10px;">
+                <img src="C:/Users/msm51/Downloads/PCP_Dobra/logo.png" style="height: 50px;" onerror="this.style.display='none'">
+                <div style="text-align:right">
+                    <h2 style="margin:0; font-size:18px;">CLIENTE: ${cliente.toUpperCase()}</h2>
+                    <strong>${new Date().toLocaleDateString()}</strong>
+                </div>
+            </div>
+            <div class="lista-chapas-interna"></div>
+            <div class="footer-creditos">MATEUS SOUZA © 2026 - ITA AÇOS</div>
+        `;
+        container.appendChild(sessao);
+        const listaChapas = sessao.querySelector('.lista-chapas-interna');
+        let chapas = [];
+        fila.forEach(p => {
+            let encaixou = false;
+            for(let c of chapas) if(tentarEncaixar(c, p)) { encaixou = true; break; }
+            if(!encaixou) { let n = criarChapaUI(listaChapas, chapas.length + 1, cw, ch); chapas.push(n); tentarEncaixar(n, p); }
+        });
+        chapas.forEach(c => finalizeSobra(c));
+    }
+
+    function criarChapaUI(container, num, cw, ch) {
+        const div = document.createElement('div');
+        div.innerHTML = `<h3 style="background:#000; color:#fff; padding:5px; margin:0; font-size:14px;">CHAPA ${num} (${cw}x${ch}mm)</h3><canvas></canvas><div class="sobra-tag"></div>`;
+        container.appendChild(div);
+        const canvas = div.querySelector('canvas');
+        const ctx = canvas.getContext('2d');
+        const escala = 600 / Math.max(cw, ch);
+        canvas.width = cw * escala + 40; canvas.height = ch * escala + 40;
+        ctx.strokeStyle = "#000"; ctx.lineWidth = 4;
+        ctx.strokeRect(20, 20, cw * escala, ch * escala);
+        return { ctx, escala, cw, ch, ocupado: [], info: div.querySelector('.sobra-tag') };
+    }
+
+    function tentarEncaixar(c, p) {
+        for (let x = 0; x <= c.cw - p.w; x += 5) {
+            for (let y = 0; y <= c.ch - p.h; y += 5) {
+                let col = c.ocupado.some(r => x < r.x + r.w && x + p.w > r.x && y < r.y + r.h && y + p.h > r.y);
+                if (!col) {
+                    c.ocupado.push({x, y, w: p.w, h: p.h});
+                    const ctx = c.ctx; const esc = c.escala;
+                    ctx.strokeStyle = "#000"; ctx.lineWidth = 2;
+                    ctx.strokeRect(20 + x*esc, 20 + y*esc, p.w*esc, p.h*esc);
+                    ctx.save(); ctx.fillStyle = "#000"; ctx.textAlign = "center";
+                    let cx = 20 + (x*esc) + (p.w*esc/2); let cy = 20 + (y*esc) + (p.h*esc/2);
+                    ctx.translate(cx, cy); ctx.rotate(-Math.PI / 2);
+                    let fontSize = Math.max(10, Math.min(p.h * esc / 3, 25)); 
+                    ctx.font = `bold ${fontSize}px Arial`; ctx.fillText(`DB${p.id}`, 0, -2);
+                    ctx.font = `bold ${fontSize-2}px Arial`; ctx.fillText(`${p.w}x${p.h}`, 0, fontSize);
+                    ctx.restore(); return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    function finalizeSobra(c) {
+        let cols = {};
+        c.ocupado.forEach(r => { if(!cols[r.x]) cols[r.x] = { h: 0, w: r.w }; if(r.y + r.h > cols[r.x].h) cols[r.x].h = r.y + r.h; });
+        let msg = "RETALHOS: ";
+        for(let x in cols) { let s = c.ch - cols[x].h; if(s > 10) msg += `[F:${cols[x].w} S:${s}]  `; }
+        c.info.innerHTML = msg;
+    }
+
+    function imprimirSelecionados() {
+        const selecionados = document.querySelectorAll('.print-sel:checked');
+        if(selecionados.length === 0) return alert("Marque os clientes que deseja imprimir!");
+        const area = document.getElementById('resultado-imagem');
+        area.innerHTML = '';
+        selecionados.forEach(cb => {
+            const item = bancoDados[cb.dataset.index];
+            let fila = [];
+            item.itens.forEach((p, idx) => { if(p.w > 0) for(let n=0; n<p.q; n++) fila.push({id: idx+1, w: parseFloat(p.w), h: parseFloat(p.h)}); });
+            renderizarCalculo(area, item.cliente, item.cw, item.ch, fila);
+        });
+        setTimeout(() => { window.print(); }, 800);
+    }
+
+    function carregarParaEditar(index) {
+        editandoIndex = index;
+        const item = bancoDados[index];
+        document.getElementById('cliente').value = item.cliente;
+        document.getElementById('cw').value = item.cw;
+        document.getElementById('ch').value = item.ch;
+        item.itens.forEach((val, i) => {
+            document.getElementById('pw'+(i+1)).value = val.w;
+            document.getElementById('ph'+(i+1)).value = val.h;
+            document.getElementById('q'+(i+1)).value = val.q;
+        });
+        gerarMapa();
+    }
+
+    function limparCampos() {
+        document.getElementById('cliente').value = '';
+        for(let i=1; i<=12; i++) { document.getElementById('pw'+i).value = ''; document.getElementById('ph'+i).value = ''; document.getElementById('q'+i).value = ''; }
+        document.getElementById('resultado-imagem').innerHTML = '';
+    }
+
+    function excluirItem(i) { if(confirm("Deseja excluir?")) { bancoDados.splice(i, 1); localStorage.setItem('pcp_banco', JSON.stringify(bancoDados)); atualizarBancoUI(); } }
+    atualizarBancoUI();
+</script>
+</body>
+</html>
